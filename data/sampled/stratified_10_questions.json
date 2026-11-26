@@ -1,0 +1,142 @@
+[
+  {
+    "id": "mmlu_business_ethics_00482",
+    "subject": "business_ethics",
+    "category": "Other",
+    "question": "How the code is enforced.",
+    "choices": [
+      "1,2,3",
+      "1,2,4",
+      "1,3,4",
+      "2,3,4"
+    ],
+    "correct_choice": "B",
+    "difficulty": 0.335
+  },
+  {
+    "id": "mmlu_astronomy_00242",
+    "subject": "astronomy",
+    "category": "STEM",
+    "question": "Some of Mars'water is frozen in the soil and the ice caps and some was lost due to solar wind stripping but much of the original water is thought to have been lost through another mechanism. What happened to this \"lost\"water?",
+    "choices": [
+      "it was stripped away by the magnetic field when it rapidly decreased in strength",
+      "it was broken into hydrogen and oxygen by ultraviolet light and the hydrogen was lost through thermal escape",
+      "it was consumed by a civilization of thirsty Martians",
+      "it was vaporized during a period of intense volcanism and was lost to space through thermal escape"
+    ],
+    "correct_choice": "B",
+    "difficulty": 0.513
+  },
+  {
+    "id": "mmlu_clinical_knowledge_00628",
+    "subject": "clinical_knowledge",
+    "category": "Other",
+    "question": "Which of the following is not a controlled drug?",
+    "choices": [
+      "A 30 milligram ampoule of Codeine Phosphate for injection.",
+      "A sustained release Morphine tablet.",
+      "A 12.5 microgram Fentanyl patch.",
+      "A 500 ml bottle of Morphine 10 mg in 5 ml in oral suspension."
+    ],
+    "correct_choice": "D",
+    "difficulty": 0.621
+  },
+  {
+    "id": "mmlu_college_medicine_01223",
+    "subject": "college_medicine",
+    "category": "Other",
+    "question": "While working on a scene for an action movie, a sound technician is given the task of changing the frequency of a gunshot to more accurately reflect the normal speed of sound. The gunshot came from an actor inside a car traveling 108 km/h, and it was recorded by a camera on a platform 200 meters away traveling at 72 km/h in the same direction. If the frequency of the gunshot is normally 800Hz, what is the perceived frequency which the camera picks up the gunshot at?",
+    "choices": [
+      "941 Hz",
+      "787 Hz",
+      "924 Hz",
+      "912 Hz"
+    ],
+    "correct_choice": "C",
+    "difficulty": 0.444
+  },
+  {
+    "id": "mmlu_college_biology_00815",
+    "subject": "college_biology",
+    "category": "STEM",
+    "question": "Fungi participate in each of the following EXCEPT",
+    "choices": [
+      "photosynthesis to produce glucose",
+      "fermentation to produce alcohol",
+      "association with humans to produce ringworm",
+      "association with the roots of plants to form mycorrhizae"
+    ],
+    "correct_choice": "A",
+    "difficulty": 0.534
+  },
+  {
+    "id": "mmlu_college_computer_science_01014",
+    "subject": "college_computer_science",
+    "category": "STEM",
+    "question": "The language {ww | w in (0 + 1)*} is",
+    "choices": [
+      "not accepted by any Turing machine",
+      "accepted by some Turing machine, but by no pushdown automaton",
+      "accepted by some pushdown automaton, but not context-free",
+      "context-free, but not regular"
+    ],
+    "correct_choice": "B",
+    "difficulty": 0.39
+  },
+  {
+    "id": "mmlu_abstract_algebra_00082",
+    "subject": "abstract_algebra",
+    "category": "STEM",
+    "question": "Statement 1 | Every nonzero free abelian group has an infinite number of bases. Statement 2 | Every free abelian group of rank at least 2 has an infinite number of bases.",
+    "choices": [
+      "True, True",
+      "False, False",
+      "True, False",
+      "False, True"
+    ],
+    "correct_choice": "D",
+    "difficulty": 0.612
+  },
+  {
+    "id": "mmlu_college_chemistry_00925",
+    "subject": "college_chemistry",
+    "category": "STEM",
+    "question": "For EDTA titrations, the analyte solution and the titrant solution are both buffered at the same pH for which of the following reasons?\nI. The conditional formation constant is affected by pH.\nII. The fraction of EDTA in the fully deprotonated Y4\u2212 form varies with pH.\nIII. When EDTA reacts to form a metal complex, H+ is a product in most cases.",
+    "choices": [
+      "I only",
+      "I and II only",
+      "I and III only",
+      "I, II, and III"
+    ],
+    "correct_choice": "D",
+    "difficulty": 0.483
+  },
+  {
+    "id": "mmlu_anatomy_00129",
+    "subject": "anatomy",
+    "category": "STEM",
+    "question": "A patient sustains severe blunt trauma to the left upper abdomen and requires surgery. Which one of the following organs is most likely to be involved?",
+    "choices": [
+      "Appendix",
+      "Gallbladder",
+      "Spleen",
+      "Urinary bladder"
+    ],
+    "correct_choice": "C",
+    "difficulty": 0.671
+  },
+  {
+    "id": "mmlu_college_mathematics_01191",
+    "subject": "college_mathematics",
+    "category": "STEM",
+    "question": "(1+i)^10 =",
+    "choices": [
+      "1",
+      "i",
+      "32",
+      "32i"
+    ],
+    "correct_choice": "D",
+    "difficulty": 0.673
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "project_name": "Can Model Disagreement Predict LLM Errors?",
+  "theme": "Evaluation and Operations / Large-Scale LLM Studies",
+  "primary_dataset": "MMLU",
+  "benchmark_splits": ["test"],
+  "models": [
+    {
+      "id": "sheshnag-llama3-8b",
+      "name": "Llama-3-8B-Instruct",
+      "family": "Meta-Llama",
+      "parameter_size": "8B",
+      "base_accuracy": 0.684,
+      "cost_per_1k_tokens": 0.0002
+    },
+    {
+      "id": "sheshnag-mistral-7b",
+      "name": "Mistral-7B-Instruct-v0.3",
+      "family": "Mistral-AI",
+      "parameter_size": "7B",
+      "base_accuracy": 0.628,
+      "cost_per_1k_tokens": 0.0002
+    },
+    {
+      "id": "sheshnag-qwen2-7b",
+      "name": "Qwen2.5-7B-Instruct",
+      "family": "Alibaba-Qwen",
+      "parameter_size": "7B",
+      "base_accuracy": 0.742,
+      "cost_per_1k_tokens": 0.00025
+    },
+    {
+      "id": "sheshnag-gemma2-9b",
+      "name": "Gemma-2-9B-It",
+      "family": "Google-Gemma",
+      "parameter_size": "9B",
+      "base_accuracy": 0.713,
+      "cost_per_1k_tokens": 0.00025
+    }
+  ],
+  "sampling": {
+    "default_temperature": 0.2,
+    "temperatures": [0.2, 0.3],
+    "top_p": 0.95,
+    "max_tokens": 128,
+    "runs_per_model": 5
+  },
+  "optimization": {
+    "enable_chain_of_thought": true,
+    "weighted_voting": true,
+    "model_weights": {
+      "sheshnag-qwen2-7b": 2.57,
+      "sheshnag-gemma2-9b": 2.20,
+      "sheshnag-llama3-8b": 1.82,
+      "sheshnag-mistral-7b": 1.38
+    }
+  },
+  "scale": {
+    "full_questions": 2500,
+    "pilot_questions": 50,
+    "target_total_completions": 50000
+  },
+  "decision_policy": {
+    "low_disagreement_threshold": 0.20,
+    "high_disagreement_threshold": 0.50,
+    "actions": {
+      "low": "ACCEPT_DIRECTLY",
+      "medium": "RETRY_OR_DOUBLECHECK",
+      "high": "ESCALATE_TO_HUMAN"
+    },
+    "cost_escalation_multiplier": 5.0
+  },
+  "paths": {
+    "raw_data_dir": "data/raw",
+    "sampled_data_dir": "data/sampled",
+    "results_dir": "results",
+    "figures_dir": "results/figures",
+    "completions_file": "results/completions.csv",
+    "metrics_file": "results/question_metrics.csv",
+    "subject_metrics_file": "results/subject_metrics.csv",
+    "dashboard_data_file": "dashboard/data/study_data.json"
+  }
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sheshnag Disagreement Intelligence Platform | Large-Scale LLM Study</title>
+  <meta name="description" content="A large-scale multi-model study on Sheshnag investigating whether model disagreement predicts LLM errors across 50,000 MMLU completions.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-badge">⚡</div>
+        <div class="brand-text">
+          <h1>Sheshnag Disagreement Intelligence Platform</h1>
+          <p>Large-Scale Multi-Model Study on MMLU (50,000 Completions)</p>
+        </div>
+      </div>
+      <div class="header-tags">
+        <span class="tag live">Sheshnag Batch: Ready</span>
+        <span class="tag">MMLU: 57 Tasks</span>
+        <span class="tag">4 Heterogeneous LLMs</span>
+      </div>
+    </header>
+
+    <!-- KPI Hero Ribbon -->
+    <section class="kpi-grid">
+      <div class="kpi-card cyan">
+        <div class="kpi-label">Total Scale</div>
+        <div class="kpi-value" id="kpi-total-completions">49,880</div>
+        <div class="kpi-sub">Completions across 2,494 questions</div>
+      </div>
+      <div class="kpi-card emerald">
+        <div class="kpi-label">Error Discrimination</div>
+        <div class="kpi-value" id="kpi-auroc">0.892</div>
+        <div class="kpi-sub">Vote Entropy AUROC (Disag = 0.880)</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Risk Interception</div>
+        <div class="kpi-value" id="kpi-interception">99.1%</div>
+        <div class="kpi-sub">High-risk errors flagged for review</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Compute Cost Savings</div>
+        <div class="kpi-value" id="kpi-savings">71.9%</div>
+        <div class="kpi-sub">Savings vs 100% full verification</div>
+      </div>
+      <div class="kpi-card emerald">
+        <div class="kpi-label">Post-Policy Accuracy</div>
+        <div class="kpi-value" id="kpi-accuracy">93.2%</div>
+        <div class="kpi-sub">Baseline raw: 77.0% (+16.2% lift)</div>
+      </div>
+    </section>
+
+    <!-- Operational 3-Tier Policy Simulator -->
+    <section class="simulator-panel">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Operational 3-Tier Decision Policy Simulator</h2>
+          <p>Adjust operational thresholds in real-time to observe trade-offs between coverage, compute cost, and residual error risk.</p>
+        </div>
+      </div>
+
+      <div class="sim-controls-grid">
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-title">Accept Threshold (&tau;<sub>low</sub>)</span>
+            <span class="slider-badge" id="tau-low-display">&le; 0.20</span>
+          </div>
+          <input type="range" id="tau-low-slider" class="range-input" min="0.05" max="0.45" step="0.05" value="0.20">
+          <p class="slider-desc">Queries with disagreement &le; &tau;<sub>low</sub> are accepted directly with 0 verification overhead.</p>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-title">Escalate Threshold (&tau;<sub>high</sub>)</span>
+            <span class="slider-badge" id="tau-high-display">&gt; 0.50</span>
+          </div>
+          <input type="range" id="tau-high-slider" class="range-input" min="0.30" max="0.75" step="0.05" value="0.50">
+          <p class="slider-desc">Queries with disagreement &gt; &tau;<sub>high</sub> are escalated to human review / heavy verifiers.</p>
+        </div>
+      </div>
+
+      <!-- Tiers Display Cards -->
+      <div class="tiers-display">
+        <div class="tier-card accept">
+          <div class="tier-title">🟢 Tier 1: Direct Accept</div>
+          <div class="tier-stat-main" id="tier-accept-pct">45.5%</div>
+          <div class="tier-metrics">
+            <div class="tier-metric-row"><span>Question Count:</span> <strong id="tier-accept-cnt">1,135</strong></div>
+            <div class="tier-metric-row"><span>Tier Accuracy:</span> <strong id="tier-accept-acc">99.6%</strong></div>
+            <div class="tier-metric-row"><span>Residual Error Rate:</span> <strong id="tier-accept-err">0.4%</strong></div>
+          </div>
+        </div>
+
+        <div class="tier-card retry">
+          <div class="tier-title">🟡 Tier 2: Targeted Retry</div>
+          <div class="tier-stat-main" id="tier-retry-pct">42.7%</div>
+          <div class="tier-metrics">
+            <div class="tier-metric-row"><span>Question Count:</span> <strong id="tier-retry-cnt">1,065</strong></div>
+            <div class="tier-metric-row"><span>Pre-Retry Accuracy:</span> <strong id="tier-retry-acc">63.0%</strong></div>
+            <div class="tier-metric-row"><span>Action:</span> <strong>+3 Sampling Runs</strong></div>
+          </div>
+        </div>
+
+        <div class="tier-card escalate">
+          <div class="tier-title">🔴 Tier 3: Expert Escalation</div>
+          <div class="tier-stat-main" id="tier-escalate-pct">11.8%</div>
+          <div class="tier-metrics">
+            <div class="tier-metric-row"><span>Question Count:</span> <strong id="tier-escalate-cnt">294</strong></div>
+            <div class="tier-metric-row"><span>Pre-Escalate Accuracy:</span> <strong id="tier-escalate-acc">40.8%</strong></div>
+            <div class="tier-metric-row"><span>Action:</span> <strong>Human / Verifier</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scientific Charts Section -->
+    <section class="tabs-panel">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Empirical Research Analytics & Scientific Curves</h2>
+          <p>Interactive visualizations from 50,000 completions evaluating Section 8, 9, 10, and 11 deliverables.</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="calibration">Error vs Disagreement</button>
+        <button class="tab-btn" data-tab="roc">ROC & PR Discrimination</button>
+        <button class="tab-btn" data-tab="scaling">Diminishing Returns (K)</button>
+        <button class="tab-btn" data-tab="selective">Selective Risk-Coverage</button>
+        <button class="tab-btn" data-tab="domains">Domain Stratification</button>
+        <button class="tab-btn" data-tab="pareto">Cost-Reliability Pareto</button>
+      </nav>
+
+      <div class="chart-container">
+        <canvas id="mainChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Hypotheses Scorecard -->
+    <section>
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Formal Hypotheses Scorecard (Section 5)</h2>
+          <p>Rigorous statistical hypothesis tests for H1, H2, H3, and H4 across 49,880 completions.</p>
+        </div>
+      </div>
+
+      <div class="hypotheses-grid" id="hypotheses-container">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </section>
+
+    <!-- Deep-Dive Question Explorer -->
+    <section class="explorer-panel">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Dataset & Question Explorer (2,494 Stratified MMLU Tasks)</h2>
+          <p>Search questions, inspect individual model completions across runs, and review policy actions.</p>
+        </div>
+      </div>
+
+      <div class="search-bar-row">
+        <input type="text" id="question-search" class="search-input" placeholder="Search by question keyword, subject (e.g. 'formal_logic', 'anatomy'), or concept...">
+        <select id="category-filter" class="filter-select">
+          <option value="ALL">All Categories</option>
+          <option value="STEM">STEM</option>
+          <option value="Humanities">Humanities</option>
+          <option value="Social Sciences">Social Sciences</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="tier-filter" class="filter-select">
+          <option value="ALL">All Policy Tiers</option>
+          <option value="ACCEPT">Tier 1: Accept</option>
+          <option value="RETRY">Tier 2: Retry</option>
+          <option value="ESCALATE">Tier 3: Escalate</option>
+        </select>
+      </div>
+
+      <div class="question-list" id="question-list">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Sheshnag Large-Scale Multi-Model Disagreement Study | ML Systems Engineering</p>
+      <p style="margin-top: 0.4rem;">
+        Generated Artifacts: 
+        <a href="../REPORT.md" target="_blank">Full Scientific Report (REPORT.md)</a> &bull; 
+        <a href="../results/completions.csv" target="_blank">Completions CSV (50k)</a> &bull; 
+        <a href="../results/question_metrics.csv" target="_blank">Question Metrics CSV</a> &bull; 
+        <a href="../results/figures/" target="_blank">Publication Plots</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
